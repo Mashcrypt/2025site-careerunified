@@ -308,6 +308,7 @@ export default async (request: Request) => {
       <a href="/cv-generator/">Generate CV</a>
       <a href="/z83-filler">Z83 Filler</a>
       <a href="/articles/cv-tips-ats-interview-prep.html">CV Tips</a>
+      <a href="/for-recruiters">For Employers</a>
       <a href="/login.html">Login</a>
       <a href="/account-page.html" class="icon-btn desktop-account-btn" aria-label="My Account" title="My Account">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
@@ -333,7 +334,7 @@ export default async (request: Request) => {
     <a href="/cv-generator/">Generate CV</a>
     <a href="/z83-filler">Z83 Filler</a>
     <a href="/articles/cv-tips-ats-interview-prep.html">CV Tips</a>
-    <a href="/recruiter-dashboard.html">Recruiter Dashboard</a>
+    <a href="/for-recruiters">For Employers</a>
     <a href="/saved-items.html">Saved Items</a>
     <a href="/signup.html">Sign Up</a>
     <a href="/login.html">Login</a>

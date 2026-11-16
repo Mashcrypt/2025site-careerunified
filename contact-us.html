@@ -88,12 +88,13 @@
     /* HEADER                          */
     /* =============================== */
     header {
-      text-align: center;
-      padding: 60px 20px 50px;
-      background: #f9fbff;
+      text-align: left;
+      padding: 52px 20px 24px;
+      background: #f7f9fc;
       color: #0f1623;
-      border-bottom: 1px solid #e8edf6;
       width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
     }
 
     header h1 {
@@ -114,13 +115,25 @@
     /* MAIN CONTENT                    */
     /* =============================== */
     main {
-      max-width: 900px;
-      margin: 50px auto;
-      padding: 0 20px 60px;
-      display: flex;
-      flex-direction: column;
-      gap: 28px;
+      max-width: 1120px;
+      margin: 0 auto 64px;
+      padding: 48px 20px 0;
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+      gap: 56px;
+      align-items: center;
     }
+
+    .contact-intro { display: flex; flex-direction: column; gap: 98px; }
+    .contact-intro h1 { font-size: clamp(2.2rem, 4vw, 3.25rem); line-height: 1.12; color: #111827; }
+    .contact-intro > p { color: #66738c; max-width: 420px; }
+    .contact-details { list-style: none; display: grid; gap: 16px; }
+    .contact-details li { display: flex; align-items: center; gap: 12px; color: #273449; font-size: .95rem; }
+    .contact-details a { color: inherit; font: inherit; text-decoration: none; }
+    .contact-details a:hover { text-decoration: underline; }
+    .contact-detail-icon { width: 34px; height: 34px; display: grid; place-items: center; flex: 0 0 auto; border-radius: 10px; background: #eef2f7; color: #334155; }
+    .contact-detail-icon svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .contact-form-card { background: #f1f2f4; border-radius: 18px; padding: 30px; }
 
     /* =============================== */
     /* CONTENT CARDS                   */
@@ -194,9 +207,9 @@
     .form-group textarea {
       width: 100%;
       padding: 12px 14px;
-      border-radius: 8px;
-      border: 1px solid #d1d5db;
-      font-size: 15px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      font-size: 14px;
       font-family: 'Poppins', sans-serif;
       color: #111827;
       background: #fff;
@@ -215,21 +228,36 @@
     .form-group textarea::placeholder { color: #9ca3af; }
 
     .form-group textarea {
-      resize: vertical;
+      resize: none;
       min-height: 130px;
       line-height: 1.6;
     }
 
-    .form-group select { background: #fff; cursor: pointer; }
+    .form-group select {
+      min-height: 48px;
+      padding-right: 42px;
+      appearance: none;
+      -webkit-appearance: none;
+      background-color: #fff;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23374151' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      background-size: 16px;
+      cursor: pointer;
+    }
+
+    .form-group select:invalid { color: #9ca3af; }
+    .form-group select option { color: #111827; background: #fff; }
+    .form-group select option[value=""] { color: #9ca3af; }
 
     #submitBtn {
-      width: 100%;
-      padding: 14px;
+      width: auto;
+      padding: 11px 18px;
       background: #2563eb;
       color: white;
       border: none;
-      border-radius: 8px;
-      font-size: 16px;
+      border-radius: 9px;
+      font-size: 14px;
       font-weight: 600;
       font-family: 'Poppins', sans-serif;
       cursor: pointer;
@@ -279,11 +307,13 @@
     /* MOBILE — max-width: 900px       */
     /* =============================== */
     @media (max-width: 900px) {
-      header { padding: 50px 16px 40px; }
+      header { padding: 42px 16px 20px; }
       header h1 { font-size: 2rem; }
       header p  { font-size: 1rem; }
 
-      main { margin: 24px auto; padding: 0 16px 60px; gap: 20px; }
+      main { margin: 0 auto 48px; padding: 28px 16px 0; grid-template-columns: 1fr; gap: 28px; }
+      .contact-intro { gap: 66px; }
+      .contact-intro h1 { font-size: 2.35rem; }
 
       .content-card { padding: 24px 18px; }
       .content-card h2 { font-size: 1.15rem; }
@@ -292,8 +322,6 @@
       .form-group input,
       .form-group select,
       .form-group textarea { font-size: 16px; padding: 14px; }
-
-      .contact-info li strong { min-width: 90px; }
 
       .footer-links { flex-direction: column; gap: 12px; }
     }
@@ -320,7 +348,7 @@
       <a href="/varsity">Varsities</a>
       <a href="/cv-generator/">Generate CV</a>
       <a href="/articles/cv-tips-ats-interview-prep.html">CV Tips</a>
-      <a href="recruiter-dashboard.html">Recruiter Dashboard</a>
+      <a href="/for-recruiters">For Employers</a>
       <a href="signup.html">Sign Up</a>
       <a href="login.html">Login</a>
       <a href="account-page.html" class="icon-btn desktop-account-btn" aria-label="My Account" title="My Account">
@@ -354,7 +382,7 @@
     <a href="/cv-generator/">Generate CV</a>
     <a href="/z83-filler">Z83 Filler</a>
     <a href="/articles/cv-tips-ats-interview-prep.html">CV Tips</a>
-    <a href="recruiter-dashboard.html">Recruiter Dashboard</a>
+    <a href="/for-recruiters">For Employers</a>
     <a href="saved-items.html">Saved Items</a>
     <a href="signup.html">Sign Up</a>
     <a href="login.html">Login</a>
@@ -363,55 +391,35 @@
   <!-- =============================== -->
   <!-- HEADER                          -->
   <!-- =============================== -->
-  <header>
-    <h1>Contact Us</h1>
-    <p>We're here to support and guide your journey</p>
-  </header>
-
-  <!-- =============================== -->
-  <!-- MAIN CONTENT                    -->
-  <!-- =============================== -->
   <main>
-
-    <!-- Get in Touch -->
-    <div class="content-card">
-      <h2>Get in Touch</h2>
-      <p>
-        If you have questions, feedback, or suggestions regarding Career Unified,
-        we welcome you to reach out. Our team responds during business hours.
-      </p>
-    </div>
-
-    <!-- Contact Info -->
-    <div class="content-card">
-      <h2>Contact Information</h2>
-      <ul class="contact-info">
-        <li><strong>Platform:</strong> Career Unified (South Africa)</li>
-        <li><strong>Email:</strong> contact@careerunified.com</li>
-        <li><strong>Availability:</strong> Monday – Friday (Business Days)</li>
+    <section class="contact-intro" aria-labelledby="contact-title">
+      <div>
+        <h1 id="contact-title">Talk to our<br>support team</h1>
+        <p>If you have questions, feedback, or suggestions about Career Unified, send us a message. Our team responds Monday to Friday during business hours.</p>
+      </div>
+      <ul class="contact-details">
+        <li><span class="contact-detail-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span>contact@careerunified.com</span></li>
+        <li><span class="contact-detail-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s7-5.4 7-12a7 7 0 1 0-14 0c0 6.6 7 12 7 12Z"/><circle cx="12" cy="9" r="2.2"/></svg></span><span>Pretoria, South Africa</span></li>
+        <li><span class="contact-detail-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h4l2 5-3 2a15 15 0 0 0 4 4l2-3 5 2v4c0 1.1-.9 2-2 2C10 19 5 14 5 5c0-1.1.9-2 2-2Z"/></svg></span><a href="tel:+27769438223">+27 76 943 8223</a></li>
       </ul>
-    </div>
-
-    <!-- Contact Form -->
-    <div class="content-card">
-      <h2>Send Us a Message</h2>
-
+    </section>
+    <section class="contact-form-card" aria-label="Send us a message">
       <form id="contactForm">
 
         <div class="form-group">
-          <label for="from_name">Your Full Name</label>
-          <input id="from_name" type="text" name="from_name" placeholder=" " required>
+          <label for="from_name">Full Name</label>
+          <input id="from_name" type="text" name="from_name" placeholder="Enter your full name" required>
         </div>
 
         <div class="form-group">
-          <label for="from_email">Your Email Address</label>
-          <input id="from_email" type="email" name="from_email" placeholder=" " required>
+          <label for="from_email">Email Address</label>
+          <input id="from_email" type="email" name="from_email" placeholder="Enter your email address" required>
         </div>
 
         <div class="form-group">
           <label for="reason">Reason for Contact</label>
           <select id="reason" name="reason" required>
-            <option value="">Select a reason...</option>
+            <option value="" disabled selected>Select a reason...</option>
             <option>General Enquiry</option>
             <option>Feedback</option>
             <option>Support</option>
@@ -419,7 +427,7 @@
         </div>
 
         <div class="form-group">
-          <label for="message">Your Message</label>
+          <label for="message">Message</label>
           <textarea id="message" name="message" placeholder="Write your message here..." required></textarea>
         </div>
 
@@ -427,21 +435,7 @@
         <div id="form-status"></div>
 
       </form>
-    </div>
-
-    <!-- Important Notice -->
-    <div class="content-card">
-      <h2>Important Notice</h2>
-      <p>
-        Career Unified is a third-party career assistance platform.
-        We do not recruit, shortlist, hire, or award funding.
-      </p>
-      <p>
-        All job, bursary, and study applications must be completed through the
-        official employer, institution, or provider websites.
-      </p>
-    </div>
-
+    </section>
   </main>
 
   <!-- =============================== -->

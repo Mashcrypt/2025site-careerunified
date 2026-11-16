@@ -1822,7 +1822,6 @@ export default function App() {
           <a href="/bursaries">Bursaries</a>
           <a href="/varsity">Varsities</a>
           <a href="/cv-generator/">Generate CV</a>
-          <a href="/recruiter-dashboard.html">Recruiter Dashboard</a>
           <a href="/for-recruiters">For Employers</a>
           <a href="/saved-items.html">Saved Items</a>
           <a href="/signup.html">Sign Up</a>
@@ -1886,7 +1885,6 @@ export default function App() {
         <a href="/bursaries">Bursaries</a>
         <a href="/varsity">Varsities</a>
         <a href="/cv-generator/">Generate CV</a>
-        <a href="/recruiter-dashboard.html">Recruiter Dashboard</a>
         <a href="/for-recruiters">For Employers</a>
         <a href="/saved-items.html">Saved Items</a>
         <a href="/signup.html">Sign Up</a>
