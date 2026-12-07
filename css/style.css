@@ -256,6 +256,11 @@ a:hover {
   display: flex;
   flex-direction: column;
   min-height: 260px;
+  cursor: default;
+}
+
+#homeJobList .job-card:hover {
+  transform: none;
 }
 
 .job-card:hover {

@@ -1139,14 +1139,7 @@ function renderJobsUI(jobs) {
 
     const title = document.createElement('h3');
     title.className = 'home-job-card-title';
-    const titleLink = document.createElement('a');
-    titleLink.className = 'home-job-card-title-link';
-    titleLink.href = jobSlug ? `/jobs?slug=${encodeURIComponent(jobSlug)}` : '/jobs';
-    titleLink.dataset.croEvent = 'home_job_open';
-    titleLink.dataset.jobTitle = job.title || '';
-    titleLink.dataset.jobCompany = companyName || 'Confidential';
-    titleLink.textContent = job.title || 'Open position';
-    title.appendChild(titleLink);
+    title.textContent = job.title || 'Open position';
 
     const details = document.createElement('div');
     details.className = 'home-job-card-details';
@@ -1197,12 +1190,6 @@ document.addEventListener('click', event => {
     toggleHomeJobSave(saveButton);
     return;
   }
-  const card = event.target.closest?.('[data-home-job-card][data-job-slug]');
-  if (!card || event.target.closest('a, button')) return;
-  const slug = card.dataset.jobSlug;
-  const destination = slug ? `/jobs?slug=${encodeURIComponent(slug)}` : '/jobs';
-  trackCroEvent('home_job_open', {link_url: destination, job_title: card.dataset.jobTitle, job_company: card.dataset.jobCompany});
-  window.location.href = destination;
 });
 
 const statBursaries = document.getElementById("statBursaries");
