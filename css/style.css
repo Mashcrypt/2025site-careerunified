@@ -263,6 +263,11 @@ a:hover {
   transform: none;
 }
 
+#homeJobList .job-card::after {
+  content: none;
+  display: none;
+}
+
 .job-card:hover {
   transform: translateY(-5px);
 }
